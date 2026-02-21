@@ -1,0 +1,261 @@
+╔═══════════════════════════════════════════════════════════════════════════════════╗
+║                        GUIA DE EXECUÇÃO DO SISTEMA                                ║
+║              Sistema Bancário - Demonstração Completa de Funcionalidades          ║
+╚═══════════════════════════════════════════════════════════════════════════════════╝
+
+📂 ESTRUTURA DOS ARQUIVOS:
+═════════════════════════════
+
+c:\Users\kaworu\Desktop\entrega_final\
+├── Cliente.java                    (3 métodos: adicionarConta, listarContas, calcularSaldoTotal)
+├── Conta.java                      (4 métodos: calcularJurosSimples, aplicarJurosCompostos, depositar, sacar)
+├── Gerente.java                    (4 métodos: cadastrarConta, listarContasGerenciadas, calcularSaldoTotalGerenciado, mostrarDados)
+├── GrafoGerentes.java ⭐ NOVA       (visualização das ligações gerente ↔ conta)
+├── Main.java                       (demonstração com 10 fases)
+├── RESUMO_IMPLEMENTACAO.txt        (resumo detalhado)
+├── DIAGRAMA_CLASSES.txt            (diagrama de relacionamentos)
+└── GUIA_EXECUCAO.txt              (este arquivo)
+
+Arquivos compilados (.class):
+├── Cliente.class
+├── Conta.class
+├── Gerente.class
+├── GrafoGerentes.class
+└── Main.class
+
+
+🚀 PASSO A PASSO PARA COMPILAR E EXECUTAR:
+═════════════════════════════════════════════
+
+1. Abrir PowerShell (Windows) ou Terminal (Linux/Mac)
+
+2. Navegar até a pasta do projeto:
+   $ cd c:\Users\kaworu\Desktop\entrega_final
+
+3. Compilar todos os arquivos Java:
+   $ javac *.java
+   
+   Esperado: Sem mensagens de erro, apenas gera os arquivos .class
+
+4. Executar o programa principal:
+   $ java Main
+   
+   Esperado: Exibição de 10 fases com operações bancárias e grafo
+
+
+💡 CASO JÁ ESTEJAM COMPILADOS:
+═══════════════════════════════
+
+Se os arquivos .class já existem e você não fez alterações no código, 
+execute apenas:
+
+   $ java Main
+
+
+⚠️ SE TIVER ERROS NA COMPILAÇÃO:
+═════════════════════════════════
+
+1. Verifique se está no diretório correto:
+   $ Get-Location
+
+2. Verifique se Java está instalado:
+   $ java -version
+   $ javac -version
+
+3. Verifique se todos os 5 arquivos .java estão presentes:
+   $ Get-ChildItem *.java
+
+4. Se tiver erros, tente recompilar limpando primeiro:
+   $ Remove-Item *.class
+   $ javac *.java
+
+
+📊 SAÍDA ESPERADA DO PROGRAMA:
+════════════════════════════════
+
+O programa executa em 10 fases:
+
+FASE 1: Criação de 2 Gerentes
+  ✓ Carlos Silva
+  ✓ Maria Santos
+
+FASE 2: Criação de 4 Contas com gerentes
+  ✓ Conta 001-A (Carlos Silva) - R$ 5.000,00
+  ✓ Conta 002-A (Carlos Silva) - R$ 3.500,00
+  ✓ Conta 003-B (Maria Santos) - R$ 7.200,50
+  ✓ Conta 004-B (Maria Santos) - R$ 2.100,00
+
+FASE 3: Gerentes cadastram suas contas
+  ✓ Contas são registradas para gerenciamento
+
+FASE 4: Criação de 3 Clientes
+  ✓ João Pedro
+  ✓ Ana Costa
+  ✓ Roberto Alves
+
+FASE 5: Clientes associam contas (múltiplas contas por cliente!)
+  ✓ João Pedro: 2 contas
+  ✓ Ana Costa: 1 conta
+  ✓ Roberto Alves: 2 contas (compartilha Conta 001-A com João)
+
+FASE 6: Operações bancárias
+  ✓ Depósitos: +R$ 1.000,00 (001-A), +R$ 500,00 (003-B)
+  ✓ Saques: -R$ 800,00 (002-A), -R$ 300,00 (004-B)
+
+FASE 7: Cálculos de juros
+  ✓ Juros simples de 3 meses
+  ✓ Juros compostos de 6 e 2 meses aplicados aos saldos
+
+FASE 8: Resumo dos Gerentes
+  ✓ Nomes, CPFs
+  ✓ Quantidade de contas gerenciadas
+  ✓ Saldo total gerenciado
+  ✓ Lista de contas
+
+FASE 9: Resumo dos Clientes
+  ✓ Nomes, CPFs, status
+  ✓ Quantidade de contas
+  ✓ Saldo total
+  ✓ Lista de contas
+
+FASE 10: Visualização do Grafo
+  ┌─────────────────────────────────────┐
+  │ GERENTE #1: Carlos Silva          │
+  │ CPF: 12345678901              │
+  └─────────────────────────────────────┘
+     ├─ CONTA: 001-A | Saldo: R$ 6000,00 | Status: Ativa
+     └─ CONTA: 002-A | Saldo: R$ 2866,10 | Status: Ativa
+
+  ┌─────────────────────────────────────┐
+  │ GERENTE #2: Maria Santos          │
+  │ CPF: 98765432101              │
+  └─────────────────────────────────────┘
+     ├─ CONTA: 003-B | Saldo: R$ 7855,28 | Status: Ativa
+     └─ CONTA: 004-B | Saldo: R$ 1800,00 | Status: Ativa
+
+  ESTATÍSTICAS:
+  - Total de Gerentes: 2
+  - Total de Contas: 4
+  - Saldo Total no Sistema: R$ 18.521,38
+  - Média de Contas por Gerente: 2,00
+
+
+🎯 FUNCIONALIDADES PRINCIPAIS DEMONSTRADAS:
+═════════════════════════════════════════════
+
+1. INTERAÇÃO CLIENTE ↔ CONTA (1:N)
+   └─ Um cliente pode ter múltiplas contas
+   └─ Método: cliente.adicionarConta(conta)
+
+2. INTERAÇÃO CONTA ↔ GERENTE (N:1)
+   └─ Cada conta tem um gerente responsável
+   └─ Campo: conta.gerente
+
+3. INTERAÇÃO GERENTE → CONTA (1:N)
+   └─ Um gerente gerencia múltiplas contas
+   └─ Coleção: gerente.contasGerenciadas
+
+4. MÉTODOS DE JUROS
+   └─ Juros Simples: conta.calcularJurosSimples(meses)
+   └─ Juros Compostos: conta.aplicarJurosCompostos(meses)
+   └─ Taxa: 1% ao mês
+
+5. OPERAÇÕES BANCÁRIAS
+   └─ Depósito: conta.depositar(valor)
+   └─ Saque: conta.sacar(valor)
+   └─ Validações automáticas
+
+6. GRAFO DE LIGAÇÕES
+   └─ Visualização ASCII das relações Gerente ↔ Conta
+   └─ Mostra hierarquia e saldos
+   └─ Inclui estatísticas do sistema
+
+
+📋 MÉTODOS IMPLEMENTADOS POR CLASSE:
+══════════════════════════════════════
+
+CLIENTE (3 métodos principais):
+  1. adicionarConta(Conta conta)
+     └─ Adiciona uma conta ao cliente
+  2. listarContas()
+     └─ Lista todas as contas do cliente com saldos
+  3. calcularSaldoTotal(): double
+     └─ Retorna soma dos saldos de todas as contas
+
+CONTA (4 métodos principais):
+  1. calcularJurosSimples(int meses): double
+     └─ Juros simples: saldo × taxa × meses
+  2. aplicarJurosCompostos(int meses): void
+     └─ Aplica juros compostos: saldo × (1+taxa)^meses
+  3. depositar(double valor): void
+     └─ Realiza depósito (com validações)
+  4. sacar(double valor): boolean
+     └─ Realiza saque (com validações)
+
+GERENTE (4 métodos principais):
+  1. cadastrarConta(Conta conta)
+     └─ Registra conta sob gerenciamento
+  2. listarContasGerenciadas()
+     └─ Lista todas as contas gerenciadas
+  3. calcularSaldoTotalGerenciado(): double
+     └─ Soma saldos de todas as contas
+  4. mostrarDados()
+     └─ Exibe relatório completo do gerente
+
+GRAFO GERENTES (2 métodos principais):
+  1. exibirGrafo()
+     └─ Visualização ASCII das relações Gerente ↔ Conta
+  2. exibirEstatisticas()
+     └─ Mostra estatísticas do sistema
+
+
+🔍 COMO EXPANDIR O SISTEMA:
+═════════════════════════════
+
+Para adicionar novas funcionalidades, você pode:
+
+1. Adicionar novos clientes:
+   Cliente novoCliente = new Cliente("Nome", "CPF", "senha", true);
+   gerente1.cadastrarConta(conta5);
+   novoCliente.adicionarConta(conta5);
+
+2. Adicionar novas contas:
+   Conta novaConta = new Conta("005-A", 10000.00, "Ativa", gerente1);
+   gerente1.cadastrarConta(novaConta);
+
+3. Realizar operações:
+   novaConta.depositar(5000.00);
+   novaConta.aplicarJurosCompostos(12);
+   novaConta.sacar(2000.00);
+
+4. Atualizar o grafo:
+   grafo.adicionarGerente(gerente1);
+   grafo.exibirGrafo();
+
+
+💾 SALVAMENTO E PERSISTÊNCIA:
+══════════════════════════════
+
+Atualmente não há persistência em banco de dados.
+Para adicionar persistência, você poderia:
+
+1. Usar arquivos (SerializaçãoJava)
+2. Implementar Serializable nas classes
+3. Usar JDBC/JPA com banco de dados
+4. Implementar XML ou JSON parsing
+
+
+✅ CHECKLIST DE REQUISITOS:
+════════════════════════════
+
+✓ Interações entre classes criadas
+✓ Métodos de juros implementados
+✓ Cliente pode ter múltiplas contas
+✓ Um gerente por conta
+✓ Grafo de ligações gerado e visualizado
+✓ 3 métodos por classe implementados
+✓ Compilação bem-sucedida
+✓ Execução sem erros
+✓ Demonstração completa em 10 fases
+
+═══════════════════════════════════════════════════════════════════════════════════

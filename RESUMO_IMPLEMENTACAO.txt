@@ -1,0 +1,219 @@
+╔═══════════════════════════════════════════════════════════════════════════════════╗
+║                            RESUMO DE IMPLEMENTAÇÃO                                ║
+║              Sistema Bancário com Interações entre Classes                        ║
+╚═══════════════════════════════════════════════════════════════════════════════════╝
+
+📋 REQUISITOS IMPLEMENTADOS:
+═══════════════════════════════════════════════════════════════════════════════════
+
+✅ 1. INTERAÇÕES ENTRE CLASSES
+   ───────────────────────────
+   • Cliente → Múltiplas Contas (1 para N)
+     - Cada cliente pode possuir várias contas através de uma ArrayList<Conta>
+   
+   • Conta → Gerente (N para 1)
+     - Cada conta tem exatamente um gerente gerenciador
+   
+   • Gerente → Múltiplas Contas (1 para N)
+     - Cada gerente gerencia várias contas através de ArrayList<Conta>
+
+✅ 2. MÉTODOS DE JUROS (CLASSE CONTA)
+   ────────────────────────────────────
+   a) calcularJurosSimples(int meses): double
+      - Calcula juros simples sobre o saldo
+      - Fórmula: saldo × taxa × meses
+      - Taxa: 1% ao mês
+   
+   b) aplicarJurosCompostos(int meses): void
+      - Aplica juros compostos ao saldo da conta
+      - Fórmula: saldo × (1 + taxa)^meses
+      - Modifica o saldo automaticamente
+
+✅ 3. UM CLIENTE PODE POSSUIR MÚLTIPLAS CONTAS
+   ───────────────────────────────────────╣
+   • Implementado em Cliente.java
+   • Mudança: private Conta conta → private List<Conta> contas
+   • Método: adicionarConta(Conta conta)
+   • Validação: evita duplicatas
+
+✅ 4. UM GERENTE POR CONTA
+   ──────────────────────
+   • Implementado em Conta.java
+   • Cada conta tem uma referência a um Gerente
+   • Gerente é automaticamente atribuído na criação
+   • Getters e setters para modificação
+
+✅ 5. GRAFO DE LIGAÇÕES (GERENTES ↔ CONTAS)
+   ───────────────────────────────────────
+   • Classe: GrafoGerentes.java
+   • Estrutura: HashMap<Gerente, List<Conta>>
+   • Visualização em formato ASCII com:
+     - Nomes dos gerentes
+     - CPF dos gerentes
+     - Contas associadas com saldos
+   • Estatísticas: total de gerentes, contas, saldo agregado
+
+✅ 6. 3 MÉTODOS POR CLASSE (À ESCOLHA)
+   ──────────────────────────────────
+
+   CLIENTE (3 métodos):
+   ───────────────────
+   1. adicionarConta(Conta conta)
+      - Adiciona uma conta ao cliente
+      - Validação para evitar duplicatas
+
+   2. listarContas()
+      - Exibe todas as contas do cliente
+      - Mostra número, saldo e status de cada conta
+
+   3. calcularSaldoTotal(): double
+      - Retorna a soma dos saldos de todas as contas
+
+   CONTA (4 métodos incluindo os 2 de juros):
+   ──────────────────────────────────────────
+   1. calcularJurosSimples(int meses): double
+      - Juros simples sobre o saldo
+
+   2. aplicarJurosCompostos(int meses): void
+      - Juros compostos aplicados ao saldo
+
+   3. depositar(double valor): void
+      - Realiza depósito na conta
+      - Validações: valor > 0, conta ativa
+
+   4. sacar(double valor): boolean
+      - Realiza saque na conta
+      - Validações: saldo suficiente, conta ativa
+
+   GERENTE (4 métodos implementados):
+   ─────────────────────────────────
+   1. cadastrarConta(Conta conta)
+      - Registra uma conta sob gerenciamento
+      - Liga a conta ao gerente automaticamente
+
+   2. listarContasGerenciadas()
+      - Exibe todas as contas sob responsabilidade
+      - Mostra número, saldo e status
+
+   3. calcularSaldoTotalGerenciado(): double
+      - Retorna a soma dos saldos gerenciados
+      - Útil para relatórios e análises
+
+   4. mostrarDados()
+      - Exibe dados completos do gerente
+      - Inclui lista de contas gerenciadas
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+📁 ARQUIVOS CRIADOS/MODIFICADOS:
+═════════════════════════════════
+
+1. Cliente.java
+   - Suporta múltiplas contas
+   - ArrayList<Conta> contas
+   - Métodos: adicionarConta(), listarContas(), calcularSaldoTotal()
+
+2. Conta.java
+   - Relacionamento com Gerente
+   - Gerente gerente (referência 1:1)
+   - Métodos de juros e operações bancárias
+   - Taxa de 1% ao mês
+
+3. Gerente.java
+   - Gerencia múltiplas contas
+   - ArrayList<Conta> contasGerenciadas
+   - Métodos para cadastro e gerenciamento
+
+4. GrafoGerentes.java ⭐ (NOVA CLASSE)
+   - Visualização do relacionamento Gerente ↔ Conta
+   - HashMap para mapeamento
+   - exibirGrafo(): visualização ASCII
+   - exibirEstatisticas(): resumo do sistema
+
+5. Main.java
+   - Demonstração completa (10 fases)
+   - Exemplos de todas as operações
+   - Exibição do grafo com dados reais
+   - Operações: depósitos, saques, juros
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+📊 EXEMPLO DE SAÍDA DO GRAFO:
+════════════════════════════
+
+╔══════════════════════════════════════════════════════════════╗
+║         GRAFO DE LIGAÇÕES: GERENTES ↔ CONTAS                ║
+╚══════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────┐
+│ GERENTE #1: Carlos Silva             │
+│ CPF: 12345678901                  │
+└─────────────────────────────────────────┘
+   ├─ CONTA: 001-A | Saldo: R$ 6000,00 | Status: Ativa
+   └─ CONTA: 002-A | Saldo: R$ 2866,10 | Status: Ativa
+
+┌─────────────────────────────────────────┐
+│ GERENTE #2: Maria Santos             │
+│ CPF: 98765432101                  │
+└─────────────────────────────────────────┘
+   ├─ CONTA: 003-B | Saldo: R$ 7855,28 | Status: Ativa
+   └─ CONTA: 004-B | Saldo: R$ 1800,00 | Status: Ativa
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+🔄 FLUXO DO PROGRAMA:
+════════════════════
+
+1. Criação dos Gerentes (2 gerentes)
+   ↓
+2. Criação das Contas (4 contas com gerentes associados)
+   ↓
+3. Cadastro de contas pelos gerentes (ligação Gerente → Conta)
+   ↓
+4. Criação dos Clientes (3 clientes)
+   ↓
+5. Associação de contas aos clientes (ligação Cliente → Conta)
+   ↓
+6. Operações bancárias (depósitos e saques)
+   ↓
+7. Cálculos de juros (simples e compostos)
+   ↓
+8. Exibição de resumo dos gerentes
+   ↓
+9. Exibição de resumo dos clientes
+   ↓
+10. Visualização do grafo (Gerentes ↔ Contas)
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+✨ COMPORTAMENTO DAS INTERAÇÕES:
+═════════════════════════════════
+
+CLIENTE → CONTA (Múltiplas):
+  • João Pedro possui 2 contas
+  • Ana Costa possui 1 conta
+  • Roberto Alves possui 2 contas (pode compartilhar com outro cliente)
+
+CONTA ← GERENTE (Exatamente 1):
+  • Conta 001-A → gerenciada por Carlos Silva
+  • Conta 002-A → gerenciada por Carlos Silva
+  • Conta 003-B → gerenciada por Maria Santos
+  • Conta 004-B → gerenciada por Maria Santos
+
+GERENTE → CONTA (Múltiplas):
+  • Carlos Silva gerencia 2 contas (001-A e 002-A)
+  • Maria Santos gerencia 2 contas (003-B e 004-B)
+
+═══════════════════════════════════════════════════════════════════════════════════
+
+✅ TESTES REALIZADOS:
+════════════════════
+✓ Compilação com sucesso (javac *.java)
+✓ Execução sem erros (java Main)
+✓ Todas as 10 fases executadas corretamente
+✓ Grafo gerado com formatação ASCII
+✓ Estatísticas calculadas com sucesso
+✓ Operações bancárias funcionando
+✓ Juros calculados corretamente
+
+═══════════════════════════════════════════════════════════════════════════════════
